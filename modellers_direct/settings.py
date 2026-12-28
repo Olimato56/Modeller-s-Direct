@@ -185,7 +185,7 @@ ANYMAIL = {
     "RESEND_API_KEY": os.environ.get("RESEND_API_KEY"),
 }
 
-DEFAULT_FROM_EMAIL = "Modellers Direct <onboarding@resend.dev>"
+DEFAULT_FROM_EMAIL = "Modellers Direct <modellersdirect@gmail.com>"
 OTP_EMAIL_SENDER = DEFAULT_FROM_EMAIL
 
 OTP_EMAIL_SUBJECT = "Your Modellers Direct Verification Code: {token}"
