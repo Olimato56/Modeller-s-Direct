@@ -29,7 +29,15 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-%mazi!1pdjq$t2
 
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.render.com', 'modeller-s-direct.onrender.com']
+ALLOWED_HOSTS = ['modellersdirect.com', 'www.modellersdirect.com', 'localhost', '127.0.0.1', '.render.com', 'modeller-s-direct.onrender.com']
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://modellersdirect.com",
+    "https://www.modellersdirect.com",
+    "https://modeller-s-direct.onrender.com",
+]
+
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 # Application definition
 
