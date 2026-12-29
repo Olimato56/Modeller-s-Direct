@@ -19,8 +19,18 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from two_factor.urls import urlpatterns as tf_urls
+from django.contrib.sitemaps.views import sitemap
+from .sitemaps import StaticViewSitemap, KitSitemap, UserHelpSitemap, PostSitemap
+
+sitemaps = {
+    'static': StaticViewSitemap,
+    'kits': KitSitemap,
+    'help': UserHelpSitemap,
+    'posts': PostSitemap,
+}
 
 urlpatterns = [
+    path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
     path('admin/', admin.site.urls),
     path('', include("user_int.urls")),
     path('login/', include("login.urls")),
