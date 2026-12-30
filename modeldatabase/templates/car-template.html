@@ -57,7 +57,7 @@
                     <div class="tip-footer">
                         <button hx-post="{% url 'like-tip' objid=tip.id %}" hx-target="#count-{{ tip.id }}" hx-swap="innerHTML" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}' hx-on::after-request="this.classList.toggle('liked')" class="like-button {% if tip.id in liked_tips %}liked{% endif %}">                          
                             <i class="fa-solid fa-thumbs-up"></i> 
-                            <span id="count-{{ tip.id }}">{{ tip.likes.count }}</span>
+                            <span id="tip-count-{{ tip.id }}">{{ tip.likes.count }}</span>
                         </button>
                     </div>
                 </div>
@@ -106,7 +106,7 @@
                 <div class="tip-footer">
                     <button hx-post="{% url 'like-build' objid=build.id %}" hx-target="#count-{{ build.id }}" hx-swap="innerHTML" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}' hx-on::after-request="this.classList.toggle('liked')" class="like-button {% if build.id in liked_builds %}liked{% endif %}">                          
                         <i class="fa-solid fa-thumbs-up"></i> 
-                        <span id="count-{{ build.id }}">{{ build.likes.count }}</span>
+                        <span id="build-count-{{ build.id }}">{{ build.likes.count }}</span>
                     </button>
                     </a>
                 </div>
