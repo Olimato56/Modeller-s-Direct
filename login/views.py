@@ -5,7 +5,9 @@ from django.contrib.auth.decorators import login_required
 from django_otp.plugins.otp_email.models import EmailDevice
 from django.contrib.auth.models import User
 import os
+from django.views.decorators.cache import never_cache
 
+@never_cache
 def login_page(request):
     if request.method == "POST":
         username = request.POST.get("username")
@@ -22,7 +24,7 @@ def login_page(request):
     return render(request, "login.html")
 
 
-
+@never_cache
 def twofa_verify(request):
     user_id = request.session.get('pre_2fa_user_id')
 
