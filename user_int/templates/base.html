@@ -17,6 +17,11 @@
     <link rel="stylesheet" href="{% static 'user_int/style.css' %}"> <!-- this means that every html inheriting from base will also use user_int style.css -->
     {% block extra_css %}{% endblock %}
     <script src="https://unpkg.com/htmx.org@2.0.0"></script>  
+    <meta property="og:title" content="Modellers Direct - a 1/24 Scale Model Car Database & Forum">
+    <meta property="og:description" content="Search 1/24 scale model car kits, browse community builds, and share your work-in-progress logs.">
+    <meta property="og:image" content="https://modellersdirect.com{% static 'user_int/images/logo.png' %}">
+    <meta property="og:url" content="https://modellersdirect.com/">
+    <meta property="og:type" content="website">
   </head>
   <body>
     <header class="header">
