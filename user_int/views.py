@@ -116,7 +116,7 @@ def increment_views(request, obj, session_key, field_name='views'):
     if not user_agent or any(keyword in user_agent for keyword in BOT_KEYWORDS):
         return
 
-    if not request.session.get(session_key, false):
+    if not request.session.get(session_key, False):
         current_views = getattr(obj, field_name, 0)
         setattr(obj, field_name, current_views + 1)
         obj.save(update_fields=[field_name])
