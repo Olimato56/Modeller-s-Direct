@@ -101,3 +101,24 @@ def delete_item(request, model, item):
         itemToDelete.delete()
         return HttpResponseRedirect(request.META.get('HTTP_REFERER', '/'))
     return redirect('/')
+
+BOT_KEYWORDS = (
+    'bot', 'crawl', 'spider', 'slurp', 'uptime', 'cron',
+    'curl', 'wget', 'python', 'headless', 'lighthouse',
+    'bing', 'google', 'applebot', 'duckduck', 'semrush',
+    'ahrefs', 'mj12bot', 'dotbot', 'yandex', 'baidu',
+    'facebookexternalhit', 'twitterbot', 'discordbot',
+)
+
+def increment_views(request, obj, session_key, field_name='views'):
+    user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
+
+    if not user_agent or any(keyword in user_agent for keyword in BOT_KEYWORDS):
+        return
+
+    if not request.session.get(session_key, false):
+        current_views = getattr(obj, field_name, 0)
+        setattr(obj, field_name, current_views + 1)
+        obj.save(update_fields=[field_name])
+        request.session[session_key] = True
+        

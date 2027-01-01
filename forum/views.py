@@ -1,7 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Post, PostImages, PostReplies, Tags
 from django.db.models import Q, Count
-from user_int.views import like_item, handle_text_submission, report, compress_image
+from user_int.views import like_item, handle_text_submission, report, compress_image, increment_views
 from django.contrib.auth.models import User
 from django.contrib.auth.decorators import login_required
 from .submitpost import PostSubmission
@@ -83,12 +83,8 @@ def forum(request):
 
 def post_template(request, post_slug):
     post = get_object_or_404(Post, slug=post_slug)
-    session_key = f'viewed_post_{post.posttitle}'
 
-    if not request.session.get(session_key, False):
-        post.views += 1
-        post.save(update_fields=['views'])
-        request.session[session_key] = True
+    increment_views(request, post, f'viewed_post_{post.id}')
 
     if request.method == 'POST' and request.user.is_authenticated:
         if 'submit_reply' in request.POST:

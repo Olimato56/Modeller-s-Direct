@@ -9,7 +9,7 @@ from notifications.models import notification
 from django.contrib import messages
 from io import BytesIO
 from django.core.files.uploadedfile import InMemoryUploadedFile
-from user_int.views import handle_text_submission, report, compress_image, delete_item
+from user_int.views import handle_text_submission, report, compress_image, delete_item, increment_views
 
 
 def databasehome(request):
@@ -121,11 +121,7 @@ def databasehome(request):
 def car_template(request, model_slug):
     model = get_object_or_404(ModelKit, slug=model_slug)
 
-    session_key = f'viewed_kit_{model.name}'
-    if not request.session.get(session_key, False):
-        model.totalviews += 1
-        model.save(update_fields=['totalviews'])
-        request.session[session_key] = True
+    increment_views(request, model, f'viewed_kit_{model.id}', field_name='totalviews')
 
     if request.method == 'POST' and request.user.is_authenticated:
         #code to process user's submitted tip and load them all

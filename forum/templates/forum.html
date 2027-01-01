@@ -88,7 +88,7 @@
                             <p class="posttxt">{{ post.posttext }}</p>
                             <div class="postspacing">
                                 <p><i class="fa-solid fa-eye"></i> <strong> {{ post.views }}</strong></p>
-                                <p><i class="fa-solid fa-comment"></i> <strong>{{ post.replies.count }}</strong></p>
+                                <a href="{% url 'post-template' post_slug=post.slug %}"><i class="fa-solid fa-comment"></i> <strong>{{ post.replies.count }}</strong></a>
                                 <button hx-post="{% url 'like_post' objid=post.id %}" hx-target="#count-{{ post.id }}" hx-swap="innerHTML" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}' hx-on::after-request="this.classList.toggle('liked')" class="like-button {% if post.id in liked_posts %}liked{% endif %}">                          
                                     <i class="fa-solid fa-thumbs-up"></i> 
                                     <span id="count-{{ post.id }}"> {{ post.likes.count }}</span>
